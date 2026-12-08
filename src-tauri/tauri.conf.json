@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Cheques RSDC",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "hn.rsdc.cheques",
   "build": {
     "beforeDevCommand": "npm run dev -- --host 127.0.0.1 --port 1420 --strictPort",
@@ -10,13 +10,43 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [{ "title": "Cheques RSDC", "width": 1200, "height": 850, "minWidth": 900, "minHeight": 650 }],
-    "security": { "csp": null }
+    "windows": [
+      {
+        "title": "Cheques RSDC",
+        "width": 1200,
+        "height": 850,
+        "minWidth": 900,
+        "minHeight": 650
+      }
+    ],
+    "security": {
+      "csp": null
+    }
   },
   "bundle": {
     "active": true,
-    "icon": ["icons/icon.ico"],
-    "targets": ["nsis"],
-    "windows": { "webviewInstallMode": { "type": "offlineInstaller" } }
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "offlineInstaller"
+      }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDFBQTIxRjhDMDU4QkNDQjMKUldTenpJc0ZqQitpR2hlNGdDTms3aktJRTE2aTVoNzlwbU5pUVRwMURUTEdPUnFoT2ZlUDJMaFQK",
+      "endpoints": [
+        "https://github.com/APserver1/CK_RSDC/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }

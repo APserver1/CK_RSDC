@@ -1,6 +1,11 @@
 name: Windows desktop installer
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -12,11 +17,22 @@ jobs:
           cache: npm
       - uses: dtolnay/rust-toolchain@stable
       - run: npm ci
-      - run: npm run desktop:build
+      # Compila, firma la actualización y publica el instalador junto con latest.json en GitHub Releases.
+      - uses: tauri-apps/tauri-action@v0
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           VITE_SUPABASE_CHEQUES_TABLE: ${{ vars.VITE_SUPABASE_CHEQUES_TABLE }}
+        with:
+          tagName: v__VERSION__
+          releaseName: Cheques RSDC v__VERSION__
+          releaseBody: Descarga el instalador .exe de abajo. Si ya tienes la app instalada, se actualizará sola al abrirla.
+          releaseDraft: false
+          prerelease: false
+          updaterJsonPreferNsis: true
       - uses: actions/upload-artifact@v4
         with:
           name: Cheques-RSDC-Windows
