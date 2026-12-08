@@ -18,7 +18,7 @@ Instala, inicia sesión con conexión y verifica que aparezcan los datos. Cierra
 
 ## Actualizaciones automáticas
 
-Desde la versión 0.2.0, la aplicación revisa al abrirse si hay una versión nueva en GitHub Releases (`latest.json`). Si la hay, pregunta al usuario si quiere descargarla e instalarla, y se reinicia al terminar. Sin conexión no revisa nada y sigue funcionando normalmente. Los equipos que tengan la 0.1.0 deben instalar la 0.2.0 a mano una sola vez.
+Desde la versión 0.2.0, la aplicación revisa al abrirse si hay una versión nueva en GitHub Releases (`latest.json`). Si la hay, pregunta al usuario si quiere descargarla e instalarla, y se reinicia al terminar. Sin conexión no revisa nada y sigue funcionando normalmente. Los equipos que tengan la 0.1.0 deben instalar la 0.2.1 (o posterior) a mano una sola vez.
 
 Las actualizaciones se firman con una llave propia, distinta del certificado de Windows. La llave pública está en `src-tauri/tauri.conf.json`. La privada no se sube al repositorio: se guarda como secreto `TAURI_SIGNING_PRIVATE_KEY` en GitHub (y `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` si tiene contraseña). Si se pierde, las aplicaciones instaladas no aceptarán actualizaciones nuevas.
 
