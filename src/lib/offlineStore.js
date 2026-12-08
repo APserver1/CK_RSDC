@@ -196,6 +196,13 @@ export async function saveChequeOffline(payload, id) {
   return { data: record, offline: true }
 }
 
+export async function updateChequeDetails(item, { number, date, comprobante }) {
+  let stored = {}
+  try { stored = item.concepto ? JSON.parse(item.concepto) : {} } catch { stored = {} }
+  const concepto = JSON.stringify({ ...stored, setup: { ...(stored.setup || {}), number, date, comprobante } })
+  return saveChequeOffline({ numero_cheque: number, fecha_emision: date, concepto }, item.id)
+}
+
 export async function deleteChequeOffline(id) {
   const record = await getOne(STORES.cheques, id)
   await deleteOne(STORES.cheques, id)
