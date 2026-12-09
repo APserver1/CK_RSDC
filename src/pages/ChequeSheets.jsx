@@ -15,7 +15,7 @@ const specimen = {
   purpose: 'Pago correspondiente en concepto de viáticos por desplazamiento a la ciudad de Tegucigalpa, con el objetivo de la devolucion del siguiente medicamento por encontrarse fuera de especificaciones y que en estos momentos se encuentra en cuarentene en nuestro almacen, segun el Oficio No- 1906-ANMI-2026, según lo mencionado en el Oficio No 975-JRISS/RSDC - 2026',
 }
 const administrator = 'Lic. Yessy Karina Rivera Ramirez'
-const director = 'Dra. Evelyn Yamali Bueso Smith'
+const director = 'Dra. Evelyn Yamalí Bueso Smith'
 
 function Logos() {
   return <div className="sheet-logos"><img src={newLogo} alt="Secretaría de Salud · Región Sanitaria de Cortés" /></div>
