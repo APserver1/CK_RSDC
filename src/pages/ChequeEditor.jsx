@@ -14,14 +14,7 @@ const DEFAULT_TRAVEL_LOCATION = { department: 'CORTES', city: 'SAN PEDRO SULA', 
 function focusItineraryInput(index, field) {
   const input = document.querySelector(`.paper-workspace [data-itinerary-row="${index}"][data-itinerary-field="${field}"]`)
   if (!input) return false
-  input.focus()
-  if (field === 'departure' || field === 'returnDate') {
-    requestAnimationFrame(() => {
-      if (document.activeElement === input) {
-        try { input.showPicker?.() } catch { /* El navegador puede no permitir abrir el calendario. */ }
-      }
-    })
-  }
+  input.focus() // Los campos de fecha abren su calendario al recibir el foco.
   return true
 }
 

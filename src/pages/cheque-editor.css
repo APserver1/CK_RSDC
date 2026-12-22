@@ -111,7 +111,7 @@
 .journey-vehicle>span{color:#5f8296}
 .date-picker-field{position:relative;display:block;color:#5f8296;font-family:'Times New Roman',serif;font-style:italic;text-align:left;cursor:pointer}
 .itinerary-table .date-picker-field{height:100%;position:relative;top:-1px;font-size:8.8px;line-height:1;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center}.itinerary-table .date-cell:focus-within{background:#f0f2ef}
-.date-picker-field>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.date-picker-field>input{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
 .vehicle-type-input,.vehicle-input{width:100%;height:15px;padding:0;border:0;border-bottom:0;background:transparent;color:#5f8296;font:inherit;font-style:italic;outline:0}
 .vehicle-type-input{cursor:pointer;text-align:left}
 .vehicle-input{text-transform:uppercase}
@@ -246,3 +246,19 @@
 .commitment-fill{display:inline-block;min-width:85px;border-bottom:1px solid #333;color:#1769aa;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
 .commitment-signature{position:absolute;bottom:170px;left:250px;right:250px;text-align:center;font-size:18px;font-weight:700}
 .commitment-signature span{display:block;border-top:1px solid #333;margin-bottom:25px}
+.date-popover{position:fixed;z-index:60;width:236px;padding:10px;background:#fff;border:1px solid #dce5df;border-radius:6px;box-shadow:0 12px 32px #17363333;font:13px Arial,sans-serif;color:#173633;font-style:normal}
+.date-popover-typed{margin-bottom:8px;padding:6px 8px;border:1px solid #e3e9e4;border-radius:4px;font:500 14px 'DM Mono',monospace;letter-spacing:.06em;color:#a3b0aa;text-align:center}
+.date-popover-typed.active{border-color:#c79a57;color:#173633}
+.date-popover-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.date-popover-header strong{font-size:13px}
+.date-popover-header button{width:28px;height:28px;border-radius:4px;background:#f1f4f0;color:#36534d;font-size:18px;line-height:1}
+.date-popover-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.date-popover-weekday{font-size:10px;color:#87958f;padding:3px 0}
+.date-popover-day{height:28px;border-radius:4px;background:transparent;color:#173633;font-size:12px}
+.date-popover-day:hover{background:#eef3ee}
+.date-popover-day.today{box-shadow:inset 0 0 0 1px #c79a57}
+.date-popover-day.highlight{background:#e2ebe4;font-weight:700}
+.date-popover-day.selected{background:#173633;color:#fff}
+.date-popover-footer{display:flex;justify-content:space-between;margin-top:8px}
+.date-popover-footer button{padding:5px 10px;border-radius:4px;background:#f1f4f0;color:#36534d;font-size:12px}
+@media print{.date-popover{display:none!important}}
